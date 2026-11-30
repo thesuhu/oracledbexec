@@ -11,9 +11,13 @@ Running Oracle queries made easier.
 npm install oracledbexec --save
 ```
 
-## What's New in v2.1.0
+## What's New in v2.1.1
 
-Version `2.1.0` improves production diagnostics with live slow-query tracking, richer pool events, and more reliable caller attribution.
+Version `2.1.1` upgrades `oracledb` to `^6.10.0`, replacing the deprecated `6.7.1` dependency. There are no API changes in this release.
+
+### Highlights from v2.1.0
+
+Version `2.1.0` introduced live slow-query tracking, richer pool events, and more reliable caller attribution:
 
 - **Live Slow-Query Tracking**: opt-in tracking through `ORACLE_QUERY_TRACKING=true` and `getSlowQueries(thresholdMs?)` exposes currently running queries.
 - **Actionable Queue Timeouts**: `queue_timeout` events include a `heldBy` snapshot with query IDs, caller locations, SQL, and bind parameters.
@@ -545,7 +549,7 @@ THIN_MODE=true
 
 ### Error Handling & Observability (Improved)
 
-All functions throw errors that should be caught. Version `2.1.0` includes advanced diagnostics:
+All functions throw errors that should be caught. Version `2.1.1` includes advanced diagnostics:
 
 - **Caller Tracing**: Error logs show exactly which file and line number in your application triggered the error.
 - **Short SQL Snippets**: Error logs include a compact SQL preview to help identify the failing statement without printing long query text.
@@ -610,7 +614,7 @@ When `ORACLE_POOL_MONITORING=true`:
 
 ## Testing
 
-Version `2.1.0` includes a Jest-based test suite covering:
+Version `2.1.1` includes a Jest-based test suite covering:
 
 - single query execution
 - custom execution options
@@ -622,12 +626,13 @@ Version `2.1.0` includes a Jest-based test suite covering:
 - in-flight slow query tracking and cleanup
 - `NJS-040` queue timeout with `heldBy` culprit snapshot and pool event callback
 
-Release verification for `v2.1.0` targets all 16 tests passing, plus a clean process exit after the suite finishes.
+Release verification for `v2.1.1` targets all 16 tests passing, plus a clean process exit after the suite finishes.
 
 ## Changelog
 
 ### Version 2.1.1
 - ⬆️ **Dependency Update**: upgraded `oracledb` to `^6.10.0` (`6.7.1` was deprecated on npm).
+- ✅ **API Compatibility**: no API changes in this release.
 
 ### Version 2.1.0
 - ✅ **Slow Query Tracking**: new `getSlowQueries(thresholdMs?)` — a **live** view of in-flight queries running longer than threshold (default `60000`ms), recomputed from "now" on every call. Opt-in via `ORACLE_QUERY_TRACKING=true`, disabled by default (returns `[]`).
